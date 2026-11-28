@@ -5,3 +5,15 @@ website:
       - 00_core.ipynb
       - 01_check.ipynb
       - 02_recite.ipynb
+      - section: "Chant course"
+        contents:
+          - chant/00_overview.ipynb
+          - chant/10_score.ipynb
+          - chant/11_data.ipynb
+          - chant/12_align.ipynb
+          - chant/13_pitch.ipynb
+          - chant/14_tune.ipynb
+          - chant/15_train.ipynb
+          - chant/16_colab.ipynb
+          - chant/17_listen.ipynb
+          - chant/18_voice.ipynb

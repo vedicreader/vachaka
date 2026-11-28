@@ -49,6 +49,8 @@ Documentation = "https://vedicreader.github.io/vachaka/"
 
 [project.scripts]
 vachaka-recite = "vachaka.recite:recite_cli"
+vachaka-chant-prep = "vachaka.chant.train:chant_prep"
+vachaka-chant-train = "vachaka.chant.train:chant_train"
 
 [project.entry-points.nbdev]
 vachaka = "vachaka._modidx:d"
@@ -56,6 +58,14 @@ vachaka = "vachaka._modidx:d"
 [project.optional-dependencies]
 check = [
     "nemo-toolkit[asr]>=2.1.0",
+]
+chant = [
+    "pyworld",
+    "setuptools<81",
+    "soundfile",
+]
+colab = [
+    "fastcolab>=0.0.2; python_version >= '3.11'",
 ]
 
 [tool.nbdev]
@@ -70,4 +80,4 @@ include = ["/vachaka", "/README.md", "/pyproject.toml"]
 path = "vachaka/__init__.py"
 
 [dependency-groups]
-dev = ["nbdev>=3.3.4", "ipykernel", "build", "twine"]
+dev = ["nbdev[exec]>=3.3.4", "ipykernel", "build", "twine", "pyworld", "setuptools<81", "soundfile", "fastcolab>=0.0.2; python_version >= '3.11'"]

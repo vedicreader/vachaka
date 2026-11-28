@@ -135,6 +135,15 @@ Two things had to be patched to run this on a Mac. BigVGAN uses a transposed con
 
 There are no Vedic svaras (pitch accents): Vāgdhenu chants in the classical (laukika) style, and accent marks are removed before rendering. There is one voice, the model author’s; the reference recording sets the pace and melody but not the timbre. A metre outside Vāgdhenu’s set of references is chanted to vasantatilakā when ganapati recognises it as some other vṛtta, and read as prose when it is not recognised at all. Prose sounds like careful reading, not chant.
 
+## Chant course
+
+`vachaka.chant` is a course in nine notebooks that builds a chant voice of our own, trained on recordings we have permission to use, in the manner of fast.ai's courses: the whole first, then each part by hand, each tool checked on a known answer. It goes from a verse's scansion to a score, aligns and reads the pitch of each syllable, trains a small tune model (on a Mac or on a Colab TPU through [fastcolab](https://github.com/AnswerDotAI/fastcolab)), and hears the result through [scyllasband](https://github.com/lowkeytea/scyllasband). Start at [lesson 0](https://vedicreader.github.io/vachaka/chant/overview.html).
+
+``` sh
+pip install 'vachaka[chant]'            # pyworld, soundfile
+pip install 'vachaka[chant,colab]'      # and fastcolab, Python 3.11 or later
+```
+
 ## Credits and licences
 
 vachaka is Apache-2.0. Vāgdhenu (code Apache-2.0; weights redistributed under IndicF5’s MIT licence and NVIDIA BigVGAN’s licence) and Su-śrotā (fine-tuned from AI4Bharat’s IndicConformer, MIT) are by Prathosh A. P.; please cite Vāgdhenu if you use its audio. The model card asks that the voice not be used to impersonate anyone. Say that the audio is synthetic wherever you publish it.
