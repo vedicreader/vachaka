@@ -7,12 +7,12 @@ Docs: https://vedicreader.github.io/vachaka/chant/voice.html.md"""
 # %% auto #0
 __all__ = ['phone_rows', 'export']
 
-# %% ../../nbs/chant/15_voice.ipynb #1497a61b
+# %% ../../nbs/chant/15_voice.ipynb #51410eed
 import json, csv
 from pathlib import Path
 from fastcore.utils import *
 
-# %% ../../nbs/chant/15_voice.ipynb #c7e2a1f0
+# %% ../../nbs/chant/15_voice.ipynb #1df61318
 def phone_rows(v, dur=None):
     "The phones of one verse (SP for a silence) and their seconds, from the spans `phs` of its rows; `dur` is the length of the clip in seconds."
     seq, sec, t = [], [], 0

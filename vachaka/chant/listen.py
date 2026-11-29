@@ -8,13 +8,13 @@ Docs: https://vedicreader.github.io/vachaka/chant/listen.html.md"""
 __all__ = ['SCY', 'VOW', 'MARK', 'HOP_MS', 'SCY_VOCAB', 'plan', 'phrases', 'roman', 'scylla_score', 'render', 'sing',
            'tune_notes']
 
-# %% ../../nbs/chant/14_listen.ipynb #6e2ca6de
+# %% ../../nbs/chant/14_listen.ipynb #3466d72f
 import unicodedata, numpy as np
 from operator import itemgetter
 from fastcore.utils import *
 from .baseline import brk, note_name
 
-# %% ../../nbs/chant/14_listen.ipynb #2177a2b3
+# %% ../../nbs/chant/14_listen.ipynb #67b1d304
 SCY = dict(a=['ɐ'], ā=['a','ː'], i=['i'], ī=['i','ː'], u=['u'], ū=['u','ː'], ṛ=['ɾ','i'], ṝ=['ɾ','i','ː'], ḷ=['l','i'],
            e=['e','ː'], ai=['a','i'], o=['o','ː'], au=['a','u'],
            k=['k'], kh=['k','h'], g=['ɡ'], gh=['ɡ','h'], ṅ=['ŋ'], c=['c'], ch=['c','h'], j=['ɟ'], jh=['ɟ','h'], ñ=['ɲ'],
@@ -26,7 +26,7 @@ HOP_MS = 512/24000*1000
 # scyllasband's phone list (pytorch/phone_vocab.json, release v4-20261106), to check the map
 SCY_VOCAB = set("<sil> 1 2 4 5 6 7 a b c d e f h i j k l m n o p r s t u v w x y z æ ç ð ø ŋ œ ɐ ɑ ɒ ɔ ɗ ə ɚ ɛ ɜ ɟ ɡ ɣ ɪ ɯ ɲ ɹ ɾ ʁ ʃ ʊ ʌ ʎ ʐ ʒ ʔ ʝ ʲ ˈ ˌ ː ̃ ̩ ̪ β θ ᵻ".split())
 
-# %% ../../nbs/chant/14_listen.ipynb #080d9a5d
+# %% ../../nbs/chant/14_listen.ipynb #4e47caae
 def plan(rows, ms, midi, cons=4):
     "The phones, the word starts, the frames of each phone and the melody [T, 3] of one phrase."
     ph, dur, mel, starts = ['<sil>'], [0], [], []
@@ -44,7 +44,7 @@ def plan(rows, ms, midi, cons=4):
     ph.append('<sil>'); dur.append(4); mel += [[0, 0, 0]]*4
     return ph, starts, dur, np.array(mel, np.float32)
 
-# %% ../../nbs/chant/14_listen.ipynb #ca933455
+# %% ../../nbs/chant/14_listen.ipynb #84590404
 def phrases(rows, ms, limit=8500):
     "Split a verse at its breaks; a half-verse longer than `limit` ms also at the end of a pāda."
     padas, cur = [], []
@@ -58,7 +58,7 @@ def phrases(rows, ms, limit=8500):
         ph = ph + p
     return out + ([ph] if ph else [])
 
-# %% ../../nbs/chant/14_listen.ipynb #e3fd3cab
+# %% ../../nbs/chant/14_listen.ipynb #9dc30c5a
 def roman(s): return ''.join(c for c in unicodedata.normalize('NFD', s) if not unicodedata.combining(c))
 
 def scylla_score(rows, bpm=None, beat_ms=190, style='ballad'):
@@ -71,7 +71,7 @@ def scylla_score(rows, bpm=None, beat_ms=190, style='ballad'):
             if brk(r): notes.append(['-', 'rest', 1])
     return dict(text=' '.join(roman(rs[0]['wtext']) for rs in words.values()), bpm=bpm or round(60000/beat_ms), style=style, notes=notes)
 
-# %% ../../nbs/chant/14_listen.ipynb #9a02a82f
+# %% ../../nbs/chant/14_listen.ipynb #53c877de
 def render(eng, rows, ms, midi, voice='orpheus', language='it', seed=7, decoder='bigvgan'):
     "One phrase as audio at 24 kHz, from a scyllasband `Engine`."
     from scyllasband.engine import Sentence

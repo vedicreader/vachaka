@@ -7,11 +7,11 @@ Docs: https://vedicreader.github.io/vachaka/chant/pitch.html.md"""
 # %% auto #0
 __all__ = ['FP', 'synth_chant', 'world', 'tonic', 'semis', 'syl_pitch', 'score_f0', 'ceiling', 'svara_check']
 
-# %% ../../nbs/chant/06_pitch.ipynb #0ad4dad8
+# %% ../../nbs/chant/06_pitch.ipynb #67a10282
 import warnings, numpy as np
 from fastcore.utils import *
 
-# %% ../../nbs/chant/06_pitch.ipynb #d789df03
+# %% ../../nbs/chant/06_pitch.ipynb #cba9f953
 def synth_chant(rows, notes, ref=140.0, sr=24000, vib=0.01, harmonics=11):
     "A plain tone that sings `notes` (semitones from `ref` Hz) over the span `ms` of each row: a test signal with a known pitch."
     end = rows[-1]['ms'][1]/1000; f = np.full(int(end*sr), ref)
@@ -19,7 +19,7 @@ def synth_chant(rows, notes, ref=140.0, sr=24000, vib=0.01, harmonics=11):
     t = np.arange(len(f))/sr; ph = 2*np.pi*np.cumsum(f*(1 + vib*np.sin(2*np.pi*5.5*t)))/sr
     return 0.3*sum(np.sin(k*ph)/k for k in range(1, harmonics+1))
 
-# %% ../../nbs/chant/06_pitch.ipynb #f0f3e759
+# %% ../../nbs/chant/06_pitch.ipynb #b23ff0fd
 FP = 5.0                                            # WORLD reads the voice every 5 ms
 
 def _pw():
@@ -36,7 +36,7 @@ def world(y, sr):
     f0, t = pw.harvest(x, sr, f0_floor=65, f0_ceil=500, frame_period=FP)
     return f0, pw.cheaptrick(x, f0, t, sr), pw.d4c(x, f0, t, sr), t
 
-# %% ../../nbs/chant/06_pitch.ipynb #3da8eb84
+# %% ../../nbs/chant/06_pitch.ipynb #658aecd2
 def tonic(f0s):
     "The reference pitch of a recording in Hz: the median of all its voiced frames."
     v = np.concatenate([f[f > 0] for f in f0s])
@@ -44,7 +44,7 @@ def tonic(f0s):
 
 def semis(hz, ref): return 12*np.log2(hz/ref)
 
-# %% ../../nbs/chant/06_pitch.ipynb #2301419f
+# %% ../../nbs/chant/06_pitch.ipynb #39cae60b
 def syl_pitch(f0, rows, ref, core=(0.35, 0.9)):
     "The median semitones of each syllable over the part `core` of its span (its vowel), or nan if it has no voice."
     out = []
@@ -54,7 +54,7 @@ def syl_pitch(f0, rows, ref, core=(0.35, 0.9)):
         out.append(float(np.median(semis(f[f > 0], ref))) if (f > 0).any() else float('nan'))
     return out
 
-# %% ../../nbs/chant/06_pitch.ipynb #3ce2351e
+# %% ../../nbs/chant/06_pitch.ipynb #60160d74
 def score_f0(f0, rows, ref, notes=None, glide=6):
     "The f0 of a score: one flat note for each syllable (the read note, rounded, unless `notes` is given), with a slide of `glide` frames between notes."
     notes = notes if notes is not None else [round(s) if s == s else 0 for s in syl_pitch(f0, rows, ref)]
@@ -71,7 +71,7 @@ def ceiling(y, sr, rows, ref=None):
     ref = ref or tonic([f0])
     return pw.synthesize(f0, sp, ap, sr, FP), pw.synthesize(score_f0(f0, rows, ref), sp, ap, sr, FP), ref
 
-# %% ../../nbs/chant/06_pitch.ipynb #af28a1ea
+# %% ../../nbs/chant/06_pitch.ipynb #f40b366c
 def svara_check(vs):
     "The share of Vedic verses whose udātta syllables read higher than their anudātta syllables; near 1 if the pitch reader works."
     def above(v):

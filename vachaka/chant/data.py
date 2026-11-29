@@ -7,14 +7,14 @@ Docs: https://vedicreader.github.io/vachaka/chant/data.html.md"""
 # %% auto #0
 __all__ = ['timed', 'verses', 'verse_rec', 'scan_titles', 'meter_hours', 'fetch', 'cut']
 
-# %% ../../nbs/chant/04_data.ipynb #04fc4461
+# %% ../../nbs/chant/04_data.ipynb #d29bcfe5
 import json, subprocess, urllib.request, collections
 from pathlib import Path
 from fastcore.utils import *
 from ganapati.metre import detect_meter, metrical_text, syllables
 from .vedic import vedic_meter
 
-# %% ../../nbs/chant/04_data.ipynb #eb923c0b
+# %% ../../nbs/chant/04_data.ipynb #ccba02f8
 def timed(l): return 's' in l and 'e' in l and l.get('role', 'verse') in ('verse', 'audio')
 
 def verses(doc):
@@ -26,7 +26,7 @@ def verses(doc):
             if '॥' in l['t']: out.append(cur); cur = []
     return out
 
-# %% ../../nbs/chant/04_data.ipynb #b58cd087
+# %% ../../nbs/chant/04_data.ipynb #032c5c0b
 def verse_rec(doc, ls, i):
     "One record for each verse: id, recording, start and end in ms, lines, and the metre (by count for a Vedic text)."
     t, ved = ' '.join(l['t'] for l in ls), doc.get('category') in ('veda', 'suktas')
@@ -36,7 +36,7 @@ def verse_rec(doc, ls, i):
                 lines=[dict(t=l['t'], s=l['s'], e=l['e'], w=l.get('w', [])) for l in ls],
                 meter=vm[0] if vm else str(m.name.value if m and m.name else ''))
 
-# %% ../../nbs/chant/04_data.ipynb #85732f8a
+# %% ../../nbs/chant/04_data.ipynb #b2d90f79
 def scan_titles(root, glob='itihasa/valmiki/*/*.json', credit='Ghanapāṭhī V. Śrīrāma'):
     "Every timed verse of the texts under `root` whose credit names the permitted recording."
     for p in sorted(Path(root).glob(glob)):
@@ -44,14 +44,14 @@ def scan_titles(root, glob='itihasa/valmiki/*/*.json', credit='Ghanapāṭhī V.
         if isinstance(d.get('audio'), str) and credit in d.get('credit', ''):
             yield from (verse_rec(d, ls, i) for i, ls in enumerate(verses(d)))
 
-# %% ../../nbs/chant/04_data.ipynb #cf6dc406
+# %% ../../nbs/chant/04_data.ipynb #e8de7afd
 def meter_hours(recs):
     "Verses and hours for each metre, most verses first."
     c, h = collections.Counter(), collections.Counter()
     for r in recs: c[r['meter'] or '-'] += 1; h[r['meter'] or '-'] += (r['e'] - r['s'])/3.6e6
     return [(k, c[k], round(h[k], 2)) for k, _ in c.most_common()]
 
-# %% ../../nbs/chant/04_data.ipynb #996bb82a
+# %% ../../nbs/chant/04_data.ipynb #2e4808d3
 def fetch(url, dst):
     "Download a recording once."
     dst = Path(dst)

@@ -7,10 +7,10 @@ Docs: https://vedicreader.github.io/vachaka/chant/metres.html.md"""
 # %% auto #0
 __all__ = ['shape_targets']
 
-# %% ../../nbs/chant/11_metres.ipynb #96227935
+# %% ../../nbs/chant/11_metres.ipynb #bbcf892d
 from fastcore.utils import *
 
-# %% ../../nbs/chant/11_metres.ipynb #62d77d60
+# %% ../../nbs/chant/11_metres.ipynb #08848d58
 def shape_targets(rows, rnd):
     "A made-up tune that depends only on the shape of the metre: longer pāda ends and breaks, a rise before the end, a fall at a break."
     return ([180 + 150*r['heavy'] + 120*r['end'] + 150*(r['end'] and r['pada'] % 2) + rnd.gauss(0, 20) for r in rows],

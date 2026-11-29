@@ -7,16 +7,16 @@ Docs: https://vedicreader.github.io/vachaka/chant/align.html.md"""
 # %% auto #0
 __all__ = ['SR', 'letters', 'Aligner', 'place', 'even_spans', 'gl_ratio', 'ok', 'StubAligner']
 
-# %% ../../nbs/chant/05_align.ipynb #5bb0c722
+# %% ../../nbs/chant/05_align.ipynb #b35fd6b3
 import unicodedata, numpy as np
 from types import SimpleNamespace as NS
 from fastcore.utils import *
 
-# %% ../../nbs/chant/05_align.ipynb #f6f00790
+# %% ../../nbs/chant/05_align.ipynb #66aad288
 SR = 16000
 def letters(u): return ''.join(c for c in unicodedata.normalize('NFD', u.lower()) if 'a' <= c <= 'z')
 
-# %% ../../nbs/chant/05_align.ipynb #a709a88d
+# %% ../../nbs/chant/05_align.ipynb #b0a56704
 class Aligner:
     "The MMS forced aligner (wav2vec2, 1,100 languages, Latin letters)."
     def __init__(self, dev='cpu'):
@@ -35,7 +35,7 @@ class Aligner:
         spans = self.ali(em, self.tok([letters(''.join(r['ph'])) for r in rows]))
         return place(rows, spans, len(wav)/(SR/1000)/em.shape[0])
 
-# %% ../../nbs/chant/05_align.ipynb #b9a08496
+# %% ../../nbs/chant/05_align.ipynb #973b5eae
 def place(rows, spans, fms):
     "Turn letter spans (in frames of `fms` ms) into phone and syllable spans in ms; also give the mean confidence."
     lt = [(sp.start*fms, sp.end*fms) for o in spans for sp in o]
@@ -48,7 +48,7 @@ def place(rows, spans, fms):
         out.append(dict(r, phs=phs, ms=[phs[0][1], phs[-1][2]]))
     return out, float(np.mean([sp.score for o in spans for sp in o]))
 
-# %% ../../nbs/chant/05_align.ipynb #eceb806b
+# %% ../../nbs/chant/05_align.ipynb #3b657004
 def even_spans(rows, light=3, heavy=6, start=0):
     "Letter spans with a known answer: each letter `light` frames, the vowel of a heavy syllable `heavy` frames."
     out, f = [], start
@@ -60,7 +60,7 @@ def even_spans(rows, light=3, heavy=6, start=0):
         out.append(o)
     return out
 
-# %% ../../nbs/chant/05_align.ipynb #86cc73ea
+# %% ../../nbs/chant/05_align.ipynb #21847c85
 def gl_ratio(rows):
     "The mean length of the gurus divided by the mean length of the laghus, in one verse."
     d = lambda h: [r['ms'][1]-r['ms'][0] for r in rows if r['heavy'] == h]
@@ -72,7 +72,7 @@ def ok(rows, conf, lo=1.2, min_conf=0.5):
     r = gl_ratio(rows)
     return conf is not None and conf >= min_conf and r is not None and r >= lo
 
-# %% ../../nbs/chant/05_align.ipynb #18895ef3
+# %% ../../nbs/chant/05_align.ipynb #3aee84db
 class StubAligner:
     "Acts like `Aligner` without a model: it spreads the letters over the clip by weight. Use it only in tests."
     def __call__(self, wav, rows):

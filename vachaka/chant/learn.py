@@ -7,20 +7,20 @@ Docs: https://vedicreader.github.io/vachaka/chant/learn.html.md"""
 # %% auto #0
 __all__ = ['item', 'batch', 'loss_fn', 'device', 'is_xla', 'sync', 'fit', 'evaluate', 'predict', 'neighbour_targets']
 
-# %% ../../nbs/chant/09_learn.ipynb #0fe7406f
+# %% ../../nbs/chant/09_learn.ipynb #aecaaadf
 import math, random, numpy as np, torch, torch.nn as nn, torch.nn.functional as F
 from fastcore.utils import *
 from .features import feats, SIZES, MAXP, MI
 from .model import Tune
 
-# %% ../../nbs/chant/09_learn.ipynb #8f6e926e
+# %% ../../nbs/chant/09_learn.ipynb #9560a289
 def item(v, mv):
     "One training item: the features, the log-ms, the semitones and the tune of each pāda (`codes`, from Chapter 10)."
     rows = v['rows']
     return (feats(rows, v['meter'], mv), torch.tensor([math.log(max(30, r['ms'][1]-r['ms'][0])) for r in rows]),
             torch.tensor(v['st'], dtype=torch.float), torch.tensor((v.get('codes') or [0]*rows[0]['npada'])[:MAXP]))
 
-# %% ../../nbs/chant/09_learn.ipynb #5c239699
+# %% ../../nbs/chant/09_learn.ipynb #48ab9e5e
 def batch(items, dev='cpu', drop=0.0, n=None):
     "Pad items to one batch with a mask, to length `n` if given; hide the metre name of each verse with a chance of `drop`."
     n = n or max(len(f) for f, *_ in items)
@@ -31,7 +31,7 @@ def batch(items, dev='cpu', drop=0.0, n=None):
         if drop and random.random() < drop: x[i, :, MI] = 0
     return x.to(dev), y.to(dev), pad.to(dev), code.to(dev)
 
-# %% ../../nbs/chant/09_learn.ipynb #f58d9eef
+# %% ../../nbs/chant/09_learn.ipynb #56aa347f
 def loss_fn(m, x, y, pad, code, wc=0.3):
     "The MSE of log-ms and semitones over the real places, plus `wc` times the cross-entropy of the pāda tunes when `k > 1`."
     p, lg = m(x, pad, code)
@@ -41,7 +41,7 @@ def loss_fn(m, x, y, pad, code, wc=0.3):
     ce = F.cross_entropy(lg.flatten(0, 1), code.flatten(), ignore_index=-1, reduction='sum') / (code >= 0).sum().clamp(min=1)
     return mse + wc*ce
 
-# %% ../../nbs/chant/09_learn.ipynb #0ef7a745
+# %% ../../nbs/chant/09_learn.ipynb #70143cd5
 def device():
     "The fastest device here: a TPU through torch_xla, then CUDA, then Apple's MPS, then the CPU."
     try:
@@ -59,7 +59,7 @@ def sync(dev):
     if hasattr(torch_xla, 'sync'): torch_xla.sync()
     else: __import__('torch_xla.core.xla_model', fromlist=['x']).mark_step()
 
-# %% ../../nbs/chant/09_learn.ipynb #87b7f162
+# %% ../../nbs/chant/09_learn.ipynb #a69b5bd2
 def fit(items, k=1, epochs=20, bs=64, lr=3e-4, drop=0.3, dev=None, val=0.05, seed=0, quiet=False, **model_kw):
     "Train a `Tune(k, **model_kw)` on `items`, and keep `val` of them out. Gives the model and a list of (epoch, training loss, held-out loss)."
     dev = dev or device(); xla = is_xla(dev); n = 128 if xla else None
@@ -84,7 +84,7 @@ def evaluate(m, items, dev, n=None, bs=256):
     m.eval()
     return float(np.mean([loss_fn(m, *batch(items[i:i+bs], dev, n=n)).item() for i in range(0, len(items), bs)]))
 
-# %% ../../nbs/chant/09_learn.ipynb #38487d88
+# %% ../../nbs/chant/09_learn.ipynb #d72be7f8
 @torch.no_grad()
 def predict(m, rows, meter, mv, codes=None, temp=1.0, seed=None):
     "The ms and semitones of each syllable, and the tune of each pāda. With `codes` None, it picks the tunes at random with `temp` (0: the most likely)."
@@ -98,7 +98,7 @@ def predict(m, rows, meter, mv, codes=None, temp=1.0, seed=None):
     p = m(x, pad, code)[0][0].cpu()
     return p[:, 0].exp().tolist(), p[:, 1].tolist(), code[0, :rows[0]['npada']].tolist()
 
-# %% ../../nbs/chant/09_learn.ipynb #1ede7532
+# %% ../../nbs/chant/09_learn.ipynb #bdc1dfa2
 def neighbour_targets(rows, rnd):
     "A made-up tune that needs neighbours: 120 ms more before a guru, and 2 semitones up on the last syllable of a word."
     nx = [rows[i+1]['heavy'] if i+1 < len(rows) else 0 for i in range(len(rows))]
