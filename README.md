@@ -137,7 +137,7 @@ There are no Vedic svaras (pitch accents): Vāgdhenu chants in the classical (la
 
 ## Chant course
 
-`vachaka.chant` is a course in nine notebooks that builds a chant voice of our own, trained on recordings we have permission to use, in the manner of fast.ai's courses: the whole first, then each part by hand, each tool checked on a known answer. It goes from a verse's scansion to a score, aligns and reads the pitch of each syllable, trains a small tune model (on a Mac or on a Colab TPU through [fastcolab](https://github.com/AnswerDotAI/fastcolab)), and hears the result through [scyllasband](https://github.com/lowkeytea/scyllasband). Start at [lesson 0](https://vedicreader.github.io/vachaka/chant/overview.html).
+`vachaka.chant` is a course in 16 chapters, in six parts, that builds a chant voice of our own, trained on recordings we have permission to use, in the manner of fast.ai's courses: the whole first, then each part by hand, each tool checked on a known answer. It goes from a verse's scansion to a score, aligns and reads the pitch of each syllable, trains a small tune model (on a Mac or on a Colab TPU through [fastcolab](https://github.com/AnswerDotAI/fastcolab)), and hears the result through [scyllasband](https://github.com/lowkeytea/scyllasband). Start at [Chapter 0](https://vedicreader.github.io/vachaka/chant/whole_game.html).
 
 ``` sh
 pip install 'vachaka[chant]'            # pyworld, soundfile

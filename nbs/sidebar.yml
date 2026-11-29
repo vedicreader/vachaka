@@ -5,15 +5,31 @@ website:
       - 00_core.ipynb
       - 01_check.ipynb
       - 02_recite.ipynb
-      - section: "Chant course"
+      - section: "Chant A. The whole game"
         contents:
-          - chant/00_overview.ipynb
-          - chant/10_score.ipynb
-          - chant/11_data.ipynb
-          - chant/12_align.ipynb
-          - chant/13_pitch.ipynb
-          - chant/14_tune.ipynb
-          - chant/15_train.ipynb
-          - chant/16_colab.ipynb
-          - chant/17_listen.ipynb
-          - chant/18_voice.ipynb
+          - chant/00_whole_game.ipynb
+      - section: "Chant B. A verse as data"
+        contents:
+          - chant/01_syllables.ipynb
+          - chant/02_vedic.ipynb
+          - chant/03_baseline.ipynb
+      - section: "Chant C. The audio as data"
+        contents:
+          - chant/04_data.ipynb
+          - chant/05_align.ipynb
+          - chant/06_pitch.ipynb
+      - section: "Chant D. The tune model"
+        contents:
+          - chant/07_features.ipynb
+          - chant/08_model.ipynb
+          - chant/09_learn.ipynb
+          - chant/10_codes.ipynb
+          - chant/11_metres.ipynb
+      - section: "Chant E. Scale"
+        contents:
+          - chant/12_pipeline.ipynb
+          - chant/13_tpu.ipynb
+      - section: "Chant F. Listen and next steps"
+        contents:
+          - chant/14_listen.ipynb
+          - chant/15_voice.ipynb
