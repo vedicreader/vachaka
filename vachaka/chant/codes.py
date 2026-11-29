@@ -7,18 +7,18 @@ Docs: https://vedicreader.github.io/vachaka/chant/codes.html.md"""
 # %% auto #0
 __all__ = ['two_tunes', 'contour', 'kmeans', 'pada_codes']
 
-# %% ../../nbs/chant/10_codes.ipynb #098768bc
+# %% ../../nbs/chant/10_codes.ipynb #3551e37e
 import numpy as np
 from fastcore.utils import *
 
-# %% ../../nbs/chant/10_codes.ipynb #22f17112
+# %% ../../nbs/chant/10_codes.ipynb #1be7db28
 def two_tunes(rows, rnd):
     "A made-up reciter with two tunes: each pāda rises or falls by 3 semitones, picked at random."
     up = [rnd.random() < 0.5 for _ in range(rows[0]['npada'])]
     st = [(3*r['pos']/max(1, r['q']-1) if up[r['pada']] else 3 - 3*r['pos']/max(1, r['q']-1)) + rnd.gauss(0, .3) for r in rows]
     return [180 + 150*r['heavy'] + 150*r['end'] + rnd.gauss(0, 20) for r in rows], st
 
-# %% ../../nbs/chant/10_codes.ipynb #2709236a
+# %% ../../nbs/chant/10_codes.ipynb #65e26fa4
 def contour(st, n=8):
     "The notes of one pāda as `n` numbers at even places, with gaps filled; None if less than half of its syllables have a voice."
     st = np.asarray(st, float); ok = ~np.isnan(st)
@@ -26,7 +26,7 @@ def contour(st, n=8):
     st = np.interp(np.arange(len(st)), np.flatnonzero(ok), st[ok])
     return np.interp(np.linspace(0, len(st) - 1, n), np.arange(len(st)), st)
 
-# %% ../../nbs/chant/10_codes.ipynb #da541f3f
+# %% ../../nbs/chant/10_codes.ipynb #992d6b79
 def kmeans(X, k, iters=50, seed=0):
     "Plain k-means: the `k` centres, and the group of each row of `X`."
     rng = np.random.default_rng(seed); C = X[rng.choice(len(X), k, replace=False)]
@@ -35,7 +35,7 @@ def kmeans(X, k, iters=50, seed=0):
         C = np.stack([X[a == j].mean(0) if (a == j).any() else C[j] for j in range(k)])
     return C, a
 
-# %% ../../nbs/chant/10_codes.ipynb #f260e4ec
+# %% ../../nbs/chant/10_codes.ipynb #4c78674e
 def pada_codes(vs, k=6, seed=0):
     "Put every pāda contour into one of `k` tunes. Sets `v['codes']` (one per pāda, -1 if it has too little voice) and gives the centres."
     cs = [(i, p, c) for i, v in enumerate(vs) for p in range(v['rows'][0]['npada'])

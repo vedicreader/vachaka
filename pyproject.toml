@@ -51,6 +51,7 @@ Documentation = "https://vedicreader.github.io/vachaka/"
 vachaka-recite = "vachaka.recite:recite_cli"
 vachaka-chant-prep = "vachaka.chant.train:chant_prep"
 vachaka-chant-train = "vachaka.chant.train:chant_train"
+vachaka-chant-scorecard = "vachaka.chant.scorecard:scorecard_cli"
 
 [project.entry-points.nbdev]
 vachaka = "vachaka._modidx:d"

@@ -7,12 +7,12 @@ Docs: https://vedicreader.github.io/vachaka/chant/model.html.md"""
 # %% auto #0
 __all__ = ['Tune']
 
-# %% ../../nbs/chant/08_model.ipynb #96025a7e
+# %% ../../nbs/chant/08_model.ipynb #d545d198
 import torch, torch.nn as nn, torch.nn.functional as F
 from fastcore.utils import *
 from .features import SIZES, MAXP
 
-# %% ../../nbs/chant/08_model.ipynb #af6c62d4
+# %% ../../nbs/chant/08_model.ipynb #eeafd9ee
 class Tune(nn.Module):
     "A transformer encoder over the syllables of a verse, a code head that picks a tune for each pāda, and a head that gives log-ms and semitones."
     def __init__(self, k=1, d=128, layers=4, heads=4, maxlen=128):

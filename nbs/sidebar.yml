@@ -33,3 +33,6 @@ website:
         contents:
           - chant/14_listen.ipynb
           - chant/15_voice.ipynb
+      - section: "Chant: grade the work"
+        contents:
+          - chant/99_scorecard.ipynb

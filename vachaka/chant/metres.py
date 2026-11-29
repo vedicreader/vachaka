@@ -1,4 +1,4 @@
-"""Only anuṣṭubh has many hours of data. We train one model for all metres, and teach it to use the shape of a metre when it does not know the name.
+"""Only anuṣṭubh has many hours of data. We train one model for all metres. We teach it to use the shape of a metre when it does not know the name.
 
 Docs: https://vedicreader.github.io/vachaka/chant/metres.html.md"""
 
@@ -7,10 +7,10 @@ Docs: https://vedicreader.github.io/vachaka/chant/metres.html.md"""
 # %% auto #0
 __all__ = ['shape_targets']
 
-# %% ../../nbs/chant/11_metres.ipynb #bbcf892d
+# %% ../../nbs/chant/11_metres.ipynb #30202cd8
 from fastcore.utils import *
 
-# %% ../../nbs/chant/11_metres.ipynb #08848d58
+# %% ../../nbs/chant/11_metres.ipynb #a280a1da
 def shape_targets(rows, rnd):
     "A made-up tune that depends only on the shape of the metre: longer pāda ends and breaks, a rise before the end, a fall at a break."
     return ([180 + 150*r['heavy'] + 120*r['end'] + 150*(r['end'] and r['pada'] % 2) + rnd.gauss(0, 20) for r in rows],

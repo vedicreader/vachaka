@@ -7,13 +7,13 @@ Docs: https://vedicreader.github.io/vachaka/chant/tpu.html.md"""
 # %% auto #0
 __all__ = ['XLA_WHEELS', 'train_script', 'ship', 'xla_ready', 'run_job', 'tpu_train']
 
-# %% ../../nbs/chant/13_tpu.ipynb #849dcaef
+# %% ../../nbs/chant/13_tpu.ipynb #e9f66b68
 import os, sys, json, subprocess
 from pathlib import Path
 from fastcore.utils import *
 import vachaka
 
-# %% ../../nbs/chant/13_tpu.ipynb #37e8c6c4
+# %% ../../nbs/chant/13_tpu.ipynb #4368c5e6
 def train_script(src='/content/src', verses='/content/verses.jsonl', out='/content/out/tune.pt', **kw):
     "The Python program that the runtime runs: our code on the path, then `train_file(verses, out, **kw)`."
     return f'''import sys, os, time
@@ -25,7 +25,7 @@ train_file({verses!r}, {out!r}, **{kw!r})
 print(f'trained in {{time.time() - t:.0f}} s', flush=True)
 '''
 
-# %% ../../nbs/chant/13_tpu.ipynb #9786ad16
+# %% ../../nbs/chant/13_tpu.ipynb #73f9520c
 async def ship(rt, verses, remote='/content'):
     "Send this package and `verses.jsonl` to the runtime, and install ganapati there."
     import fastcolab.extras, fastcolab.envs
@@ -50,7 +50,7 @@ async def run_job(rt, code, log='content/train.log', poll=10.0, on_log=None):
     if rc: raise RuntimeError(f'the training on the runtime ended with code {rc}; read {log}')
     return rc
 
-# %% ../../nbs/chant/13_tpu.ipynb #e43bb141
+# %% ../../nbs/chant/13_tpu.ipynb #d8bbb21f
 async def tpu_train(verses, out='tune.pt', hw='v6e1', account=None, keep=False, on_log=None, **kw):
     "Train the tune model on a Colab runtime and download the weights to `out`; `kw` goes to `train_file`."
     from fastcolab import Colab

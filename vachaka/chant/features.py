@@ -7,12 +7,12 @@ Docs: https://vedicreader.github.io/vachaka/chant/features.html.md"""
 # %% auto #0
 __all__ = ['NUC', 'CODA', 'MAXP', 'FEATS', 'SIZES', 'MI', 'meter_vocab', 'feats', 'toy', 'rule_targets']
 
-# %% ../../nbs/chant/07_features.ipynb #57c71c30
+# %% ../../nbs/chant/07_features.ipynb #3b8feafb
 import math, random, torch
 from fastcore.utils import *
 from .vedic import SVARA, rows_for
 
-# %% ../../nbs/chant/07_features.ipynb #0b121805
+# %% ../../nbs/chant/07_features.ipynb #eedae6d0
 NUC = 'a ā i ī u ū ṛ ṝ ḷ e ai o au'.split()
 CODA = {'ṃ': 1, 'ḥ': 2}
 MAXP = 6                                           # the most pādas in a verse that the model knows (paṅkti has 5)
@@ -34,7 +34,7 @@ def feats(rows, meter, mv):
                           r['end'], r['wstart'], mv.index(meter) if meter in mv else 0, nuc(r), ons(r), cod(r), c(r['mora'], 48),
                           SVARA.index(r.get('sv', ''))] for r in rows], dtype=torch.long)
 
-# %% ../../nbs/chant/07_features.ipynb #60f8bf03
+# %% ../../nbs/chant/07_features.ipynb #08bbda4f
 def toy(texts, tune, meters=None, seed=0, maxlen=120):
     "Real verses with targets that we make up: `tune(rows, rnd)` gives a list of ms and a list of semitones."
     rnd, out = random.Random(seed), []

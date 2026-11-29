@@ -7,19 +7,19 @@ Docs: https://vedicreader.github.io/vachaka/chant/vedic.html.md"""
 # %% auto #0
 __all__ = ['VEDIC', 'SVARA', 'vedic_meter', 'svaras', 'vedic_rows', 'rows_for']
 
-# %% ../../nbs/chant/02_vedic.ipynb #453d95cc
+# %% ../../nbs/chant/02_vedic.ipynb #3b2346e7
 import unicodedata
 from fastcore.utils import *
 from ganapati.metre import syllables, metrical_text
 from .syllables import verse_rows
 
-# %% ../../nbs/chant/02_vedic.ipynb #ee0d6609
+# %% ../../nbs/chant/02_vedic.ipynb #ee6e42bc
 VEDIC = [(24, 'gāyatrī', 8), (28, 'uṣṇih', 7), (32, 'anuṣṭubh', 8), (36, 'bṛhatī', 9), (40, 'paṅkti', 8), (44, 'triṣṭubh', 11), (48, 'jagatī', 12)]
 def vedic_meter(n, tol=2):
     "A Vedic metre by syllable count, `(name, pāda length)`, or None. Uṣṇih (8+8+12) and bṛhatī (8+8+12+8) get a mean pāda length."
     return next(((nm, q) for k, nm, q in VEDIC if abs(n - k) <= tol), None)
 
-# %% ../../nbs/chant/02_vedic.ipynb #cab2752a
+# %% ../../nbs/chant/02_vedic.ipynb #ca519877
 _IV, _MV = set('अआइईउऊऋॠऌॡएऐओऔॐ'), set('ािीुूृॄॢॣेैोौ')
 _CONS = {chr(c) for c in range(0x915, 0x93A)} | set('ळक़ख़ग़ज़ड़ढ़फ़य़')
 _MARK = {'॒': 'A', '॑': 'S', '᳚': 'S'}
@@ -36,7 +36,7 @@ def svaras(text):
     for m in mk: out.append(m or ('P' if out and out[-1] in 'SP' else 'U'))
     return out if any(mk) else None
 
-# %% ../../nbs/chant/02_vedic.ipynb #30d181ab
+# %% ../../nbs/chant/02_vedic.ipynb #3070a4f8
 def vedic_rows(text):
     "Rows of a Vedic verse: the metre by count, pādas cut at words, and an accent for each syllable."
     t = metrical_text(text)

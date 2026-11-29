@@ -1,4 +1,4 @@
-"""We join Chapters 4 to 6 into one step that makes a training file, and Chapters 9 to 11 into a second step that makes the weights. We keep the two steps apart on purpose.
+"""We join Chapters 4 to 6 into one step that makes a training file. We join Chapters 9 to 11 into a second step that makes the weights. We keep the two steps apart on purpose.
 
 Docs: https://vedicreader.github.io/vachaka/chant/pipeline.html.md"""
 
@@ -7,7 +7,7 @@ Docs: https://vedicreader.github.io/vachaka/chant/pipeline.html.md"""
 # %% auto #0
 __all__ = ['prep_one', 'prep', 'save_tune', 'load_tune', 'train_file', 'chant_prep', 'chant_train']
 
-# %% ../../nbs/chant/12_pipeline.ipynb #00e02c93
+# %% ../../nbs/chant/12_pipeline.ipynb #ad873e09
 import json, itertools, numpy as np, torch
 from pathlib import Path
 from fastcore.utils import *
@@ -21,7 +21,7 @@ from .model import Tune
 from .learn import fit, item
 from .codes import pada_codes
 
-# %% ../../nbs/chant/12_pipeline.ipynb #326acf42
+# %% ../../nbs/chant/12_pipeline.ipynb #fa3c4234
 def prep_one(rec, src, out, ali, sr=24000):
     "Clip one verse, place its phones and read its f0; give the record with its rows and the path of its f0, or None if it fails the checks."
     _, rows = rows_for(rec['text'], vedic=rec.get('vedic', False))
@@ -35,7 +35,7 @@ def prep_one(rec, src, out, ali, sr=24000):
     f0, *_ = world(y, sr); fp = Path(out)/'f0'/f"{rec['id']}.npy"; fp.parent.mkdir(exist_ok=True); np.save(fp, f0)
     return dict(rec, rows=rows, conf=conf, f0=str(fp), wav=str(wav))
 
-# %% ../../nbs/chant/12_pipeline.ipynb #1a4a34e9
+# %% ../../nbs/chant/12_pipeline.ipynb #b322ef1a
 def prep(root, out, limit=None, ali=None, **scan):
     "Chapters 4 to 6 for every permitted verse, one recording at a time; `scan` goes to `scan_titles`. Adds to `out/verses.jsonl`."
     from vachaka.chant.align import Aligner
@@ -55,7 +55,7 @@ def prep(root, out, limit=None, ali=None, **scan):
             if limit and n >= limit: break
     return out/'verses.jsonl'
 
-# %% ../../nbs/chant/12_pipeline.ipynb #ff96be96
+# %% ../../nbs/chant/12_pipeline.ipynb #4d03e299
 def save_tune(m, path, **meta):
     "Save the weights (on the CPU) and what is needed to use them: the metre list, `k` and the tune centres."
     torch.save(dict(state={k: v.detach().cpu() for k, v in m.state_dict().items()}, k=m.k, **meta), path)
@@ -76,7 +76,7 @@ def train_file(verses, out='tune.pt', epochs=20, k=6, meters=('anuṣṭubh',), 
     m, hist = fit([item(v, mv) for v in vs], k=k, epochs=epochs, **kw)
     return save_tune(m, out, mv=mv, centres=C, hist=hist, n=len(vs))
 
-# %% ../../nbs/chant/12_pipeline.ipynb #ec741872
+# %% ../../nbs/chant/12_pipeline.ipynb #66e4d618
 @call_parse
 def chant_prep(root:str, out:str, limit:int=None):
     "Clip, align and read the pitch of every permitted verse under `root`, into `out/verses.jsonl`."

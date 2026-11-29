@@ -7,22 +7,22 @@ Docs: https://vedicreader.github.io/vachaka/chant/baseline.html.md"""
 # %% auto #0
 __all__ = ['NOTE', 'brk', 'rule_tune', 'note_name', 'timeline']
 
-# %% ../../nbs/chant/03_baseline.ipynb #55d76fb3
+# %% ../../nbs/chant/03_baseline.ipynb #1965efc6
 from fastcore.utils import *
 
-# %% ../../nbs/chant/03_baseline.ipynb #fcc95eff
+# %% ../../nbs/chant/03_baseline.ipynb #661af3f1
 def brk(r): return bool(r['end'] and (r['pada'] % 2 == 1 or r['pada_end'] == 0))
 
-# %% ../../nbs/chant/03_baseline.ipynb #d31d0004
+# %% ../../nbs/chant/03_baseline.ipynb #69cb6b12
 def rule_tune(rows, ref=57, beat_ms=190):
     "Beats, ms and a MIDI note for each syllable, by rule: laghu 1 beat, guru 2, a pāda end 1 more, a break 1 more and 2 semitones down."
     return [dict(r, beats=(b := 1 + r['heavy'] + r['end'] + brk(r)), ms=b*beat_ms, midi=ref - 2*brk(r)) for r in rows]
 
-# %% ../../nbs/chant/03_baseline.ipynb #b3c72d27
+# %% ../../nbs/chant/03_baseline.ipynb #358a67cb
 NOTE = 'C C# D D# E F F# G G# A A# B'.split()
 def note_name(midi): return f'{NOTE[midi % 12]}{midi // 12 - 1}'
 
-# %% ../../nbs/chant/03_baseline.ipynb #7c5273d6
+# %% ../../nbs/chant/03_baseline.ipynb #e5a408c8
 def timeline(score):
     "Give each syllable a start and an end in ms, one after the other."
     t, out = 0, []

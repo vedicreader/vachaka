@@ -7,12 +7,12 @@ Docs: https://vedicreader.github.io/vachaka/chant/syllables.html.md"""
 # %% auto #0
 __all__ = ['units', 'nvow', 'word_of', 'pada_bounds', 'verse_rows', 'show']
 
-# %% ../../nbs/chant/01_syllables.ipynb #2715e737
+# %% ../../nbs/chant/01_syllables.ipynb #de0d68fa
 import bisect
 from fastcore.utils import *
 from ganapati.metre import syllables, detect_meter, metrical_text, deva2iast, _phones
 
-# %% ../../nbs/chant/01_syllables.ipynb #ab13fc52
+# %% ../../nbs/chant/01_syllables.ipynb #2a4b81fc
 def units(s): return [u for _, u in _phones(s)]
 def nvow(w): return sum(k == 'V' for k, _ in _phones(w))
 
@@ -20,13 +20,13 @@ def word_of(words):
     "Word index for each syllable: a syllable belongs to the word that holds its vowel."
     return [i for i, w in enumerate(words) for _ in range(nvow(w))]
 
-# %% ../../nbs/chant/01_syllables.ipynb #6eccf72d
+# %% ../../nbs/chant/01_syllables.ipynb #e9a9a6fc
 def pada_bounds(n, q, np_, wstarts, by_word=False):
     "Syllable indices where each pāda starts, plus `n`: at the word start nearest each even split if `by_word`, else every `q`."
     if not by_word: return [0, *[k*q for k in range(1, np_)], n]
     return [0, *sorted({min(wstarts, key=lambda w: abs(w - k*n/np_)) for k in range(1, np_)} - {0}), n]
 
-# %% ../../nbs/chant/01_syllables.ipynb #c7387457
+# %% ../../nbs/chant/01_syllables.ipynb #33a43b78
 def verse_rows(text, q=None, by_word=False, sv=None, meter=None):
     "One row for each syllable. `q`: pāda length (else from the metre); `by_word`: cut pādas at words; `sv`: one accent for each syllable."
     t = metrical_text(text)
@@ -48,7 +48,7 @@ def verse_rows(text, q=None, by_word=False, sv=None, meter=None):
         mora += 1 + h
     return m, rows
 
-# %% ../../nbs/chant/01_syllables.ipynb #93ed7882
+# %% ../../nbs/chant/01_syllables.ipynb #66ef374d
 def show(rows, keys='syl heavy pada pada_end pos pos_end mora wstart'.split(), n=10):
     "Print some fields of the rows as a table."
     print(' '.join(f'{k:>8}' for k in keys))
