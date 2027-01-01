@@ -50,15 +50,13 @@ Documentation = "https://vedicreader.github.io/vachaka/"
 [project.scripts]
 vachaka-recite = "vachaka.recite:recite_cli"
 
-[project.entry-points.nbdev]
-vachaka = "vachaka._modidx:d"
 
+[project.entry-points.fastship]
+vachaka = "vachaka._modidx:d"
 [project.optional-dependencies]
 check = [
     "nemo-toolkit[asr]>=2.1.0",
 ]
-
-[tool.nbdev]
 
 [tool.hatch.build.targets.wheel]
 packages = ["vachaka"]
@@ -69,5 +67,14 @@ include = ["/vachaka", "/README.md", "/pyproject.toml"]
 [tool.hatch.version]
 path = "vachaka/__init__.py"
 
+[tool.fastship]
+ship-path = "nbs"
+math = "dollars"
+title = "vachaka"
+site-url = "https://vedicreader.github.io/vachaka"
+description = "High-level Sanskrit recitation from text: Vāgdhenu chant and prose voices with line and word timings"
+open-graph = true
+twitter-card = true
+toc = true
 [dependency-groups]
-dev = ["nbdev>=3.3.4", "ipykernel", "build", "twine"]
+dev = ["fastship>=0.1.56; python_version >= '3.11'", "ipykernel", "build", "twine"]
